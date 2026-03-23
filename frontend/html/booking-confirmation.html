@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking Confirmed — BusFly</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="logo-icon">🚌</span>
+            <span>Bus<span>Fly</span></span>
+        </div>
+        <ul class="navbar-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="routes.html">Routes</a></li>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+            <li id="nav-auth-area"><a href="login.html" class="btn-nav-cta">Login</a></li>
+            <li id="nav-user-area" style="display:none">
+                <span id="nav-username"></span>
+                <button class="btn btn-outline btn-sm" onclick="logout()" style="margin-left:8px">Logout</button>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="section" style="max-width:600px;margin:60px auto">
+        <div id="confirmationCard" style="display:none">
+            <div style="text-align:center;margin-bottom:2rem">
+                <div style="font-size:4rem;animation:slideInRight 0.5s ease">✅</div>
+                <h1 style="font-size:1.8rem;font-weight:800;margin-top:12px">Booking Confirmed!</h1>
+                <p style="color:var(--clr-muted)">Your seat is reserved. Have a comfortable journey!</p>
+            </div>
+
+            <div class="card" style="margin-bottom:24px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                    <h3 style="font-size:0.95rem;color:var(--clr-muted)">BOOKING DETAILS</h3>
+                    <span class="badge badge-success" id="cfmStatus">CONFIRMED</span>
+                </div>
+                <div class="fare-row"><span>Booking ID</span><strong id="cfmId"
+                        style="color:var(--clr-primary);font-size:1.1rem">#—</strong></div>
+                <hr class="divider" />
+                <div class="fare-row"><span>Passenger</span><span id="cfmPassenger">—</span></div>
+                <div class="fare-row"><span>Route</span><span id="cfmRoute">—</span></div>
+                <div class="fare-row"><span>Bus</span><span id="cfmBus">—</span></div>
+                <div class="fare-row"><span>Seat</span><span id="cfmSeat">—</span></div>
+                <hr class="divider" />
+                <div class="fare-row"><span>Fare Paid</span><span class="fare-total" id="cfmFare">₹—</span></div>
+            </div>
+
+            <div style="display:flex;gap:12px">
+                <a href="my-bookings.html" class="btn btn-outline" style="flex:1;text-align:center">My Bookings</a>
+                <a href="routes.html" class="btn btn-primary" style="flex:1;text-align:center">Book Another</a>
+            </div>
+        </div>
+
+        <!-- Error state -->
+        <div id="errorCard" style="display:none;text-align:center">
+            <div style="font-size:3.5rem;margin-bottom:16px">❌</div>
+            <h2>Booking Failed</h2>
+            <p style="color:var(--clr-muted);margin:12px 0" id="errorMsg">Could not complete booking.</p>
+            <a href="routes.html" class="btn btn-primary">Try Again</a>
+        </div>
+
+        <div id="loadingDiv" style="text-align:center">
+            <div class="spinner"></div>
+            <p style="color:var(--clr-muted)">Confirming your booking…</p>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../js/auth.js"></script>
+    <script src="../js/booking.js"></script>
+</body>
+
+</html>

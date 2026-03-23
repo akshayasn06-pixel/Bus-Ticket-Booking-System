@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Seat — BusFly</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/seat-map.css" />
+</head>
+
+<body>
+
+    <!-- ── Navbar ─────────────────────────────── -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="logo-icon">🚌</span>
+            <span>Bus<span>Fly</span></span>
+        </div>
+        <ul class="navbar-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="routes.html">Routes</a></li>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+            <li id="nav-auth-area"><a href="login.html" class="btn-nav-cta">Login</a></li>
+            <li id="nav-user-area" style="display:none">
+                <span id="nav-username"></span>
+                <button class="btn btn-outline btn-sm" onclick="logout()" style="margin-left:8px">Logout</button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ── Route info strip ─────────────────────── -->
+    <div class="route-strip" id="routeStrip">
+        <div class="spinner" style="margin:0;width:24px;height:24px;border-width:2px"></div>
+        <span>Loading route…</span>
+    </div>
+
+    <!-- ── Main: seat map + panel ───────────────── -->
+    <div class="seat-page" id="seatPage">
+
+        <!-- Bus chassis (left) -->
+        <div class="bus-chassis">
+            <div class="bus-header">
+                <span class="bus-title">🚌 Bus Seat Layout</span>
+                <span id="availCount" class="badge badge-success">— Available</span>
+            </div>
+
+            <!-- Legend -->
+            <div class="seat-legend">
+                <div class="legend-item">
+                    <div class="legend-dot available"></div>Available
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot booked"></div>Booked
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot locked"></div>Locked by others
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot selected"></div>Your selection
+                </div>
+            </div>
+
+            <!-- Driver cabin -->
+            <div class="driver-cabin">
+                <span class="driver-icon">🚗</span>
+                <span>Driver Cabin &nbsp; — &nbsp; Front of bus</span>
+                <span style="margin-left:auto">→</span>
+            </div>
+
+            <!-- Seat Grid -->
+            <div class="seat-grid-wrapper">
+                <div class="seat-grid" id="seatGrid">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <p style="font-size:0.8rem;color:var(--clr-muted);margin-top:16px;text-align:center">
+                ⏳ Locked seats are released after 5 minutes. Seats refresh every 10 seconds.
+            </p>
+        </div>
+
+        <!-- Booking sidebar (right) -->
+        <div class="booking-panel">
+            <h3>Booking Summary</h3>
+
+            <div style="margin-bottom:16px">
+                <div class="fare-row"><span>Route</span><span id="panelRoute">—</span></div>
+                <div class="fare-row"><span>Bus</span><span id="panelBus">—</span></div>
+                <div class="fare-row"><span>Fare/seat</span><span id="panelFare">—</span></div>
+            </div>
+            <hr class="divider" />
+
+            <p style="font-size:0.82rem;font-weight:600;color:var(--clr-muted);margin-bottom:8px">Selected Seat</p>
+            <div class="selected-seats-list" id="selectedSeatsList">
+                <div class="no-seat-msg">Click a seat to select it</div>
+            </div>
+
+            <hr class="divider" />
+            <div class="fare-row">
+                <span>Total</span>
+                <span class="fare-total" id="totalFare">₹0</span>
+            </div>
+
+            <!-- Passenger name -->
+            <div class="form-group" style="margin-top:16px">
+                <label for="passengerName">Passenger Name</label>
+                <input type="text" id="passengerName" placeholder="As on ID card" />
+            </div>
+
+            <button class="btn btn-primary" id="bookBtn" onclick="proceedToBook()" disabled>
+                Confirm Booking →
+            </button>
+            <p style="font-size:0.76rem;color:var(--clr-muted);text-align:center;margin-top:8px">
+                Login required to book
+            </p>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../js/auth.js"></script>
+    <script src="../js/seat-map.js"></script>
+</body>
+
+</html>

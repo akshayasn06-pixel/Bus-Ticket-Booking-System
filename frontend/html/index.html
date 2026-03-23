@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BusFly — Book Bus Tickets Online</title>
+  <meta name="description" content="Book bus tickets online easily. Find routes, choose seats, and travel comfortably with BusFly." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- ── Navbar ─────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span class="logo-icon">🚌</span>
+    <span>Bus<span>Fly</span></span>
+  </div>
+  <button class="hamburger" onclick="toggleNav()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="navbar-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="routes.html">Routes</a></li>
+    <li><a href="my-bookings.html" id="myBookingsLink" style="display:none">My Bookings</a></li>
+    <li><a href="admin-dashboard.html" id="adminLink" style="display:none">Dashboard</a></li>
+    <li id="nav-auth-area">
+      <a href="login.html" class="btn-nav-cta">Login</a>
+    </li>
+    <li id="nav-user-area" style="display:none">
+      <span id="nav-username"></span>
+      <button class="btn btn-outline btn-sm" onclick="logout()" style="margin-left:8px">Logout</button>
+    </li>
+  </ul>
+</nav>
+
+<!-- ── Hero ──────────────────────────────── -->
+<section class="hero">
+  <h1 class="hero-title">Travel Smart with <span class="highlight">BusFly</span></h1>
+  <p class="hero-subtitle">Find & book bus tickets across India — instantly, reliably, affordably.</p>
+
+  <form class="search-box" onsubmit="searchRoutes(event)">
+    <div class="field">
+      <label for="src">From</label>
+      <input id="src" type="text" placeholder="e.g. Chennai" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="dst">To</label>
+      <input id="dst" type="text" placeholder="e.g. Bangalore" autocomplete="off" />
+    </div>
+    <div class="field" style="max-width:160px">
+      <label for="tdate">Date</label>
+      <input id="tdate" type="date" />
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg" style="align-self:flex-end">
+      🔍 Search
+    </button>
+  </form>
+</section>
+
+<!-- ── Features ───────────────────────────── -->
+<section class="section">
+  <h2 class="section-title">Why Choose BusFly?</h2>
+  <p class="section-sub">Millions of travellers trust us every year.</p>
+  <div class="grid-3">
+    <div class="card">
+      <div style="font-size:2rem;margin-bottom:12px">🔒</div>
+      <h3 class="card-title">Real-time Seat Locking</h3>
+      <p class="card-meta">No double bookings — seats are locked for 5 minutes while you choose.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:2rem;margin-bottom:12px">⚡</div>
+      <h3 class="card-title">Instant Confirmation</h3>
+      <p class="card-meta">Your booking is confirmed instantly with a unique booking ID.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:2rem;margin-bottom:12px">🗺️</div>
+      <h3 class="card-title">Interactive Seat Map</h3>
+      <p class="card-meta">Visual 40-seat bus layout — pick exactly where you want to sit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Popular routes ─────────────────────── -->
+<section class="section" style="padding-top:0">
+  <h2 class="section-title">Popular Routes</h2>
+  <p class="section-sub">Top picks by our travellers this week.</p>
+  <div class="grid-3" id="popularRoutes">
+    <div class="spinner"></div>
+  </div>
+</section>
+
+<!-- ── Toast container ───────────────────── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../js/auth.js"></script>
+<script>
+  // Set min date to today
+  document.getElementById('tdate').min = new Date().toISOString().split('T')[0];
+
+  function searchRoutes(e) {
+    e.preventDefault();
+    const src  = document.getElementById('src').value.trim();
+    const dst  = document.getElementById('dst').value.trim();
+    const params = new URLSearchParams();
+    if (src) params.set('source', src);
+    if (dst) params.set('destination', dst);
+    window.location.href = `routes.html?${params.toString()}`;
+  }
+
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Load popular routes
+  async function loadPopularRoutes() {
+    try {
+      const res  = await fetch(`${API}/routes`);
+      const data = await res.json();
+      if (!Array.isArray(data) || data.length === 0) {
+        document.getElementById('popularRoutes').innerHTML =
+          '<p style="color:var(--clr-muted)">No routes available.</p>';
+        return;
+      }
+      document.getElementById('popularRoutes').innerHTML = data.slice(0, 3).map(r => `
+        <div class="card">
+          <div class="route-card">
+            <div>
+              <div class="route-info">
+                <div class="label">From</div>
+                <div class="value">${r.source}</div>
+              </div>
+              <span class="route-arrow">→</span>
+              <div class="route-info">
+                <div class="label">To</div>
+                <div class="value">${r.destination}</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:1.3rem;font-weight:800;color:var(--clr-primary)">₹${r.fare}</div>
+              <div class="card-meta">${r.busName}</div>
+            </div>
+          </div>
+          <hr class="divider">
+          <a href="routes.html?source=${encodeURIComponent(r.source)}&destination=${encodeURIComponent(r.destination)}"
+             class="btn btn-outline btn-sm" style="width:100%">View Seats</a>
+        </div>`).join('');
+    } catch (err) {
+      document.getElementById('popularRoutes').innerHTML =
+        '<p style="color:var(--clr-muted)">Could not load routes (server offline?).</p>';
+    }
+  }
+
+  loadPopularRoutes();
+</script>
+</body>
+</html>

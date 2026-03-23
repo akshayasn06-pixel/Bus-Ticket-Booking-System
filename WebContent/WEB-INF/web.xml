@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+  <display-name>Bus Ticket Booking System</display-name>
+
+  <!-- ============================================================
+       Servlets
+  ============================================================ -->
+  <servlet>
+    <servlet-name>AuthServlet</servlet-name>
+    <servlet-class>controllers.AuthServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AuthServlet</servlet-name>
+    <url-pattern>/api/auth/*</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>RouteServlet</servlet-name>
+    <servlet-class>controllers.RouteServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>RouteServlet</servlet-name>
+    <url-pattern>/api/routes/*</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>SeatServlet</servlet-name>
+    <servlet-class>controllers.SeatServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>SeatServlet</servlet-name>
+    <url-pattern>/api/seats/*</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>BookingServlet</servlet-name>
+    <servlet-class>controllers.BookingServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>BookingServlet</servlet-name>
+    <url-pattern>/api/bookings/*</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>AnalyticsServlet</servlet-name>
+    <servlet-class>controllers.AnalyticsServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AnalyticsServlet</servlet-name>
+    <url-pattern>/api/analytics/*</url-pattern>
+  </servlet-mapping>
+
+  <!-- ============================================================
+       Filters
+  ============================================================ -->
+  <filter>
+    <filter-name>SessionFilter</filter-name>
+    <filter-class>controllers.SessionFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>SessionFilter</filter-name>
+    <url-pattern>/api/bookings/*</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>SessionFilter</filter-name>
+    <url-pattern>/api/seats/lock</url-pattern>
+  </filter-mapping>
+
+  <!-- ============================================================
+       Session Configuration
+  ============================================================ -->
+  <session-config>
+    <session-timeout>30</session-timeout>
+    <cookie-config>
+      <http-only>true</http-only>
+    </cookie-config>
+  </session-config>
+
+  <!-- ============================================================
+       Welcome file
+  ============================================================ -->
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+  </welcome-file-list>
+
+  <!-- ============================================================
+       CORS filter (inline init-param approach for dev)
+  ============================================================ -->
+  <filter>
+    <filter-name>CorsFilter</filter-name>
+    <filter-class>controllers.CorsFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>CorsFilter</filter-name>
+    <url-pattern>/api/*</url-pattern>
+  </filter-mapping>
+
+</web-app>

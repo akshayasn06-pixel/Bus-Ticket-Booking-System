@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — BusFly</title>
+    <meta name="description" content="Login to your BusFly account to book bus tickets." />
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div style="text-align:center;margin-bottom:24px">
+                <span style="font-size:2.5rem">🚌</span>
+                <h1>Welcome Back</h1>
+                <p>Login to continue booking</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+                <div class="form-group" id="emailGroup">
+                    <label for="email">Email Address</label>
+                    <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                    <small>Please enter a valid email.</small>
+                </div>
+
+                <div class="form-group" id="pwGroup">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" placeholder="••••••••" autocomplete="current-password"
+                        required />
+                    <small>Password is required.</small>
+                </div>
+
+                <div id="loginError" style="color:var(--clr-danger);font-size:0.85rem;
+           margin-bottom:12px;display:none"></div>
+
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    Login →
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="register.html">Register here</a>
+            </div>
+            <div class="auth-footer" style="margin-top:8px">
+                <a href="index.html">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../js/auth.js"></script>
+    <script>
+        // Redirect if already logged in
+        (async function() {
+            try {
+                const res = await fetch(`${API}/auth/me`, { credentials: 'include' });
+                if (res.ok) window.location.href = 'index.html';
+            } catch (err) { }
+        })();
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('loginBtn');
+            const errDiv = document.getElementById('loginError');
+
+            errDiv.style.display = 'none';
+
+            // Basic validation
+            let valid = true;
+            if (!email) { document.getElementById('emailGroup').classList.add('error'); valid = false; }
+            else { document.getElementById('emailGroup').classList.remove('error'); }
+            if (!password) { document.getElementById('pwGroup').classList.add('error'); valid = false; }
+            else { document.getElementById('pwGroup').classList.remove('error'); }
+            if (!valid) return;
+
+            btn.disabled = true;
+            btn.textContent = 'Logging in…';
+
+            try {
+                const form = new FormData();
+                form.append('email', email);
+                form.append('password', password);
+                const res = await fetch(`${API}/auth/login`, { method: 'POST', body: form, credentials: 'include' });
+                const data = await res.json();
+
+                if (res.ok) {
+                    showToast('Login successful! Redirecting…', 'success');
+                    setTimeout(() => window.location.href = 'index.html', 800);
+                } else {
+                    errDiv.textContent = data.error || 'Login failed.';
+                    errDiv.style.display = 'block';
+                    btn.disabled = false;
+                    btn.textContent = 'Login →';
+                }
+            } catch (err) {
+                errDiv.textContent = 'Could not connect to server.';
+                errDiv.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Login →';
+            }
+        }
+    </script>
+</body>
+
+</html>

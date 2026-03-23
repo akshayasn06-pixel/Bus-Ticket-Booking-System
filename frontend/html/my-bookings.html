@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Bookings — BusFly</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="logo-icon">🚌</span>
+            <span>Bus<span>Fly</span></span>
+        </div>
+        <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="routes.html">Routes</a></li>
+            <li><a href="my-bookings.html" class="active">My Bookings</a></li>
+            <li id="nav-auth-area"><a href="login.html" class="btn-nav-cta">Login</a></li>
+            <li id="nav-user-area" style="display:none">
+                <span id="nav-username"></span>
+                <button class="btn btn-outline btn-sm" onclick="logout()" style="margin-left:8px">Logout</button>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="section" style="max-width:1000px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+            <div>
+                <h1 class="section-title" style="margin-bottom:0">My Bookings</h1>
+                <p class="section-sub" style="margin-bottom:0" id="bookingCount">Loading…</p>
+            </div>
+            <a href="routes.html" class="btn btn-primary">+ Book New Ticket</a>
+        </div>
+
+        <!-- Filters -->
+        <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+            <button class="btn btn-outline btn-sm filter-btn active" onclick="filterBookings('all', this)">All</button>
+            <button class="btn btn-outline btn-sm filter-btn" onclick="filterBookings('CONFIRMED', this)">✅
+                Confirmed</button>
+            <button class="btn btn-outline btn-sm filter-btn" onclick="filterBookings('CANCELLED', this)">❌
+                Cancelled</button>
+        </div>
+
+        <div id="bookingsList">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Cancel confirm modal -->
+    <div id="cancelModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);
+     z-index:999;display:flex;align-items:center;justify-content:center" onclick="closeCancelModal(event)">
+        <div class="card" style="max-width:400px;width:90%;background:var(--clr-card)">
+            <h3 style="margin-bottom:12px">Cancel Booking?</h3>
+            <p style="color:var(--clr-muted);margin-bottom:20px">
+                Booking <strong id="cancelBookingId"></strong> will be cancelled and the seat released.
+            </p>
+            <div style="display:flex;gap:12px">
+                <button class="btn btn-outline" style="flex:1"
+                    onclick="document.getElementById('cancelModal').style.display='none'">Keep</button>
+                <button class="btn btn-danger" style="flex:1" id="confirmCancelBtn" onclick="confirmCancel()">Yes,
+                    Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../js/auth.js"></script>
+    <script src="../js/my-bookings.js"></script>
+</body>
+
+</html>

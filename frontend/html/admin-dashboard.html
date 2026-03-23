@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — BusFly</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="logo-icon">🚌</span>
+            <span>Bus<span>Fly</span> Admin</span>
+        </div>
+        <ul class="navbar-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li id="nav-auth-area"><a href="login.html" class="btn-nav-cta">Login</a></li>
+            <li id="nav-user-area" style="display:none">
+                <span id="nav-username"></span>
+                <button class="btn btn-outline btn-sm" onclick="logout()" style="margin-left:8px">Logout</button>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-label">Analytics</div>
+            <nav class="sidebar-nav">
+                <a href="#summary" class="active"><span class="sidebar-icon">📊</span>Summary</a>
+                <a href="#routes"><span class="sidebar-icon">🗺️</span>Route Demand</a>
+                <a href="#occupancy"><span class="sidebar-icon">💺</span>Seat Occupancy</a>
+                <a href="#peakdays"><span class="sidebar-icon">📅</span>Peak Days</a>
+            </nav>
+            <div class="sidebar-label" style="margin-top:20px">Navigation</div>
+            <nav class="sidebar-nav">
+                <a href="routes.html"> <span class="sidebar-icon">🚌</span>All Routes</a>
+                <a href="my-bookings.html"> <span class="sidebar-icon">🎫</span>Bookings</a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <main class="dashboard-main">
+
+            <!-- Header -->
+            <div class="dashboard-header" id="summary">
+                <h1>Analytics Dashboard</h1>
+                <p id="dashRefresh">Loading data…</p>
+            </div>
+
+            <!-- Stats row -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Total Users</div>
+                            <div class="stat-value" id="statUsers">—</div>
+                        </div>
+                        <div class="stat-icon icon-blue">👥</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Confirmed</div>
+                            <div class="stat-value" id="statConfirmed">—</div>
+                        </div>
+                        <div class="stat-icon icon-green">✅</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Cancelled</div>
+                            <div class="stat-value" id="statCancelled">—</div>
+                        </div>
+                        <div class="stat-icon icon-red">❌</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Revenue (₹)</div>
+                            <div class="stat-value" id="statRevenue">—</div>
+                        </div>
+                        <div class="stat-icon icon-orange">💰</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="chart-grid" id="routes">
+                <div class="chart-card">
+                    <div class="chart-card-title">📊 Most Booked Routes</div>
+                    <canvas id="routeChart"></canvas>
+                </div>
+                <div class="chart-card" id="peakdays">
+                    <div class="chart-card-title">📅 Bookings by Day (Last 30 Days)</div>
+                    <canvas id="peakChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Occupancy bars -->
+            <div class="chart-card" id="occupancy">
+                <div class="chart-card-title">💺 Seat Occupancy per Route</div>
+                <div id="occupancyBars">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

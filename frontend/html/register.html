@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register — BusFly</title>
+    <meta name="description" content="Create a BusFly account to start booking bus tickets." />
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div style="text-align:center;margin-bottom:24px">
+                <span style="font-size:2.5rem">🚌</span>
+                <h1>Create Account</h1>
+                <p>Join BusFly for free today</p>
+            </div>
+
+            <form id="registerForm" onsubmit="handleRegister(event)" novalidate>
+                <div class="form-group" id="usernameGroup">
+                    <label for="username">Full Name</label>
+                    <input id="username" type="text" placeholder="Jane Doe" autocomplete="name" required />
+                    <small>Name is required.</small>
+                </div>
+
+                <div class="form-group" id="emailGroup">
+                    <label for="email">Email Address</label>
+                    <input id="email" type="email" placeholder="jane@example.com" autocomplete="email" required />
+                    <small>Please enter a valid email.</small>
+                </div>
+
+                <div class="form-group" id="pwGroup">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" placeholder="Min. 6 characters" autocomplete="new-password"
+                        minlength="6" required />
+                    <small>Password must be at least 6 characters.</small>
+                </div>
+
+                <div class="form-group" id="pw2Group">
+                    <label for="password2">Confirm Password</label>
+                    <input id="password2" type="password" placeholder="Repeat password" autocomplete="new-password"
+                        required />
+                    <small>Passwords do not match.</small>
+                </div>
+
+                <div id="regError" style="color:var(--clr-danger);font-size:0.85rem;
+           margin-bottom:12px;display:none"></div>
+
+                <button type="submit" class="btn btn-primary" id="regBtn">
+                    Create Account →
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
+            <div class="auth-footer" style="margin-top:8px">
+                <a href="index.html">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../js/auth.js"></script>
+    <script>
+        async function handleRegister(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const password2 = document.getElementById('password2').value;
+            const btn = document.getElementById('regBtn');
+            const errDiv = document.getElementById('regError');
+
+            errDiv.style.display = 'none';
+
+            let valid = true;
+            const mark = (id, cond) => {
+                document.getElementById(id).classList.toggle('error', !cond);
+                if (!cond) valid = false;
+            };
+            mark('usernameGroup', username.length > 0);
+            mark('emailGroup', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+            mark('pwGroup', password.length >= 6);
+            mark('pw2Group', password === password2);
+            if (!valid) return;
+
+            btn.disabled = true;
+            btn.textContent = 'Creating account…';
+
+            try {
+                const form = new FormData();
+                form.append('username', username);
+                form.append('email', email);
+                form.append('password', password);
+                const res = await fetch(`${API}/auth/register`, { method: 'POST', body: form, credentials: 'include' });
+                const data = await res.json();
+
+                if (res.ok) {
+                    showToast('Account created! Redirecting to login…', 'success');
+                    setTimeout(() => window.location.href = 'login.html', 1000);
+                } else {
+                    errDiv.textContent = data.error || 'Registration failed.';
+                    errDiv.style.display = 'block';
+                    btn.disabled = false;
+                    btn.textContent = 'Create Account →';
+                }
+            } catch {
+                errDiv.textContent = 'Could not connect to server.';
+                errDiv.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Create Account →';
+            }
+        }
+    </script>
+</body>
+
+</html>
